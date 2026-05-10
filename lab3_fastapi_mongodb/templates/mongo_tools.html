@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+    <h2>MongoDB</h2>
+    <p>Ця сторінка показує роботу з MongoDB через pymongo.</p>
+
+    <div class="status {{ 'ok' if connection_status.ok else 'bad' }}">
+        <strong>Підключення:</strong> {{ connection_status.message }}
+        <span>База даних: {{ connection_status.database }}</span>
+    </div>
+</section>
+
+<section class="stats-grid">
+    <div class="stat">
+        <span class="stat-number">{{ tools.counts.users }}</span>
+        <span class="stat-label">users</span>
+    </div>
+    <div class="stat">
+        <span class="stat-number">{{ tools.counts.courses }}</span>
+        <span class="stat-label">courses</span>
+    </div>
+    <div class="stat">
+        <span class="stat-number">{{ tools.counts.enrollments }}</span>
+        <span class="stat-label">enrollments</span>
+    </div>
+    <div class="stat">
+        <span class="stat-number">{{ tools.average_hours }}</span>
+        <span class="stat-label">Середня кількість годин</span>
+    </div>
+</section>
+
+<section class="panel">
+    <h3>Колекції</h3>
+    <div class="tags">
+        {% for collection in tools.collections %}
+            <span>{{ collection }}</span>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="panel">
+    <h3>Курси, відсортовані за годинами</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Курс</th>
+                <th>Викладач</th>
+                <th>Години</th>
+                <th>Рівень</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for course in tools.courses_sorted_by_hours %}
+                <tr>
+                    <td>{{ course.title }}</td>
+                    <td>{{ course.teacher }}</td>
+                    <td>{{ course.hours }}</td>
+                    <td>{{ course.level }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<section class="two-columns">
+    <div class="panel">
+        <h3>Фільтр за рівнем: {{ tools.selected_level }}</h3>
+        <ul>
+            {% for course in tools.courses_by_level %}
+                <li>{{ course.title }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="panel">
+        <h3>Фільтр за тегом: {{ tools.selected_tag }}</h3>
+        <ul>
+            {% for course in tools.courses_by_tag %}
+                <li>{{ course.title }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+<section class="two-columns">
+    <div class="panel">
+        <h3>Пошук за регулярним виразом: Python</h3>
+        <ul>
+            {% for course in tools.regex_courses %}
+                <li>{{ course.title }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="panel">
+        <h3>Індекси courses</h3>
+        <ul>
+            {% for name, index in tools.course_indexes.items() %}
+                <li>{{ name }}: {{ index.key }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+<section class="panel">
+    <h3>Агрегація: кількість записів на курс</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Курс</th>
+                <th>Викладач</th>
+                <th>Години</th>
+                <th>Записи</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in tools.enrollment_counts %}
+                <tr>
+                    <td>{{ row.title }}</td>
+                    <td>{{ row.teacher }}</td>
+                    <td>{{ row.hours }}</td>
+                    <td>{{ row.enrollments_count }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

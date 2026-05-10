@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+    <div class="page-title">
+        <h2>{{ course.title }}</h2>
+        <a class="button secondary" href="/courses{{ role_query }}">Назад до курсів</a>
+    </div>
+
+    <p>{{ course.description }}</p>
+    <table>
+        <tbody>
+            <tr>
+                <th>Викладач</th>
+                <td>{{ course.teacher }}</td>
+            </tr>
+            <tr>
+                <th>Години</th>
+                <td>{{ course.hours }}</td>
+            </tr>
+            <tr>
+                <th>Рівень</th>
+                <td>{{ course.level }}</td>
+            </tr>
+            <tr>
+                <th>Теги</th>
+                <td>{{ course.tags | join(", ") }}</td>
+            </tr>
+            <tr>
+                <th>Записи</th>
+                <td>{{ course_enrollments | length }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="actions">
+        {% if role == "admin" %}
+            <a class="button" href="/admin/courses/{{ course.id }}/edit{{ role_query }}">Змінити курс</a>
+            <form method="post" action="/admin/courses/{{ course.id }}/delete{{ role_query }}">
+                <button class="button danger" type="submit">Видалити курс</button>
+            </form>
+        {% else %}
+            {% if current_enrollment %}
+                <p class="message">Ви вже записані на цей курс.</p>
+            {% else %}
+                <form method="post" action="/courses/{{ course.id }}/enroll{{ role_query }}">
+                    <button class="button" type="submit">Записатися на курс</button>
+                </form>
+            {% endif %}
+        {% endif %}
+    </div>
+</section>
+
+<section class="panel">
+    <h3>Записи на курс</h3>
+    {% if course_enrollments %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Студент</th>
+                    <th>Логін</th>
+                    <th>Дата запису</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for enrollment in course_enrollments %}
+                    <tr>
+                        <td>{{ enrollment.user.full_name }}</td>
+                        <td>{{ enrollment.user.username }}</td>
+                        <td>{{ enrollment.enrolled_at.strftime("%Y-%m-%d %H:%M") }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>На цей курс поки ніхто не записаний.</p>
+    {% endif %}
+</section>
+{% endblock %}

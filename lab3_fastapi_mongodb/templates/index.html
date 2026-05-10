@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+    <h2>Головна</h2>
+    <p>
+        Це третя лабораторна робота. Додаток працює з навчальними курсами,
+        а дані зберігаються в MongoDB через бібліотеку pymongo.
+    </p>
+</section>
+
+<section class="stats-grid">
+    <div class="stat">
+        <span class="stat-number">{{ courses_count }}</span>
+        <span class="stat-label">Курси</span>
+    </div>
+    <div class="stat">
+        <span class="stat-number">{{ users_count }}</span>
+        <span class="stat-label">Користувачі</span>
+    </div>
+    <div class="stat">
+        <span class="stat-number">{{ enrollments_count }}</span>
+        <span class="stat-label">Записи</span>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Дії</h2>
+    {% if role == "admin" %}
+        <p>Адміністратор може керувати курсами та переглядати можливості MongoDB.</p>
+        <a class="button" href="/admin/courses/new{{ role_query }}">Додати курс</a>
+        <a class="button secondary" href="/admin/mongodb/tools{{ role_query }}">MongoDB</a>
+    {% else %}
+        <p>Користувач може переглядати курси та записуватися на них.</p>
+        <a class="button" href="/courses{{ role_query }}">Переглянути курси</a>
+    {% endif %}
+</section>
+{% endblock %}

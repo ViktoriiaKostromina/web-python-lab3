@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title if title else "Лабораторна робота 3" }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div>
+            <h1>Лабораторна робота 3</h1>
+            <p>Вікторія Костроміна · FastAPI + MongoDB</p>
+        </div>
+        <div class="role-box">
+            <span>Роль: <strong>{{ "адміністратор" if role == "admin" else "користувач" }}</strong></span>
+            <a href="{{ request.url.path }}?role=user">Користувач</a>
+            <a href="{{ request.url.path }}?role=admin">Адмін</a>
+        </div>
+    </header>
+
+    <nav class="navigation">
+        <a href="/{{ role_query }}">Головна</a>
+        <a href="/courses{{ role_query }}">Курси</a>
+        <a href="/users{{ role_query }}">Користувачі</a>
+        <a href="/enrollments{{ role_query }}">Записи</a>
+        {% if role == "admin" %}
+            <a href="/admin/mongodb/tools{{ role_query }}">MongoDB</a>
+        {% endif %}
+        <a href="/docs">Документація</a>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

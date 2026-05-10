@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+    <h2>Записи на курси</h2>
+    {% if enrollments %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Користувач</th>
+                    <th>Курс</th>
+                    <th>Дата запису</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for enrollment in enrollments %}
+                    <tr>
+                        <td>{{ enrollment.id }}</td>
+                        <td>{{ enrollment.user.full_name }}</td>
+                        <td>
+                            <a href="/courses/{{ enrollment.course.id }}{{ role_query }}">
+                                {{ enrollment.course.title }}
+                            </a>
+                        </td>
+                        <td>{{ enrollment.enrolled_at.strftime("%Y-%m-%d %H:%M") }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Записів поки немає.</p>
+    {% endif %}
+</section>
+{% endblock %}

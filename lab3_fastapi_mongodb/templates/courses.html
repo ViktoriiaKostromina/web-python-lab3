@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-title">
+    <h2>Курси</h2>
+    {% if role == "admin" %}
+        <a class="button" href="/admin/courses/new{{ role_query }}">Додати курс</a>
+    {% endif %}
+</div>
+
+{% if courses %}
+    <div class="course-list">
+        {% for course in courses %}
+            <article class="course-card">
+                <h3>{{ course.title }}</h3>
+                <p>{{ course.description }}</p>
+                <dl>
+                    <dt>Викладач</dt>
+                    <dd>{{ course.teacher }}</dd>
+                    <dt>Години</dt>
+                    <dd>{{ course.hours }}</dd>
+                    <dt>Рівень</dt>
+                    <dd>{{ course.level }}</dd>
+                </dl>
+                <div class="tags">
+                    {% for tag in course.tags %}
+                        <span>{{ tag }}</span>
+                    {% endfor %}
+                </div>
+                <div class="actions">
+                    <a class="button secondary" href="/courses/{{ course.id }}{{ role_query }}">Детальніше</a>
+                    {% if role == "admin" %}
+                        <a class="button secondary" href="/admin/courses/{{ course.id }}/edit{{ role_query }}">Змінити</a>
+                        <form method="post" action="/admin/courses/{{ course.id }}/delete{{ role_query }}">
+                            <button class="button danger" type="submit">Видалити</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <section class="panel">
+        <p>Курси не знайдено.</p>
+    </section>
+{% endif %}
+{% endblock %}

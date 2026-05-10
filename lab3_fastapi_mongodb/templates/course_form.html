@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+    <h2>{{ form_title }}</h2>
+    <form class="course-form" method="post" action="{{ action_url }}">
+        <label for="title">Назва</label>
+        <input id="title" name="title" type="text" required value="{{ course.title if course else '' }}">
+
+        <label for="description">Опис</label>
+        <textarea id="description" name="description" rows="5" required>{{ course.description if course else '' }}</textarea>
+
+        <label for="teacher">Викладач</label>
+        <input id="teacher" name="teacher" type="text" required value="{{ course.teacher if course else '' }}">
+
+        <label for="hours">Години</label>
+        <input id="hours" name="hours" type="number" min="1" required value="{{ course.hours if course else 24 }}">
+
+        <label for="level">Рівень</label>
+        <select id="level" name="level">
+            {% set current_level = course.level if course else "beginner" %}
+            <option value="beginner" {% if current_level == "beginner" %}selected{% endif %}>beginner</option>
+            <option value="middle" {% if current_level == "middle" %}selected{% endif %}>middle</option>
+            <option value="advanced" {% if current_level == "advanced" %}selected{% endif %}>advanced</option>
+        </select>
+
+        <label for="tags">Теги через кому</label>
+        <input id="tags" name="tags" type="text" value="{{ course.tags | join(', ') if course else '' }}">
+
+        <div class="actions">
+            <button class="button" type="submit">Зберегти</button>
+            <a class="button secondary" href="/courses{{ role_query }}">Скасувати</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
